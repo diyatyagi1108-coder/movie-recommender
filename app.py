@@ -2,6 +2,7 @@ import pickle
 from pathlib import Path
 import streamlit as st
 import pandas as pd
+import gzip
 
 
 st.set_page_config(page_title="Movie Recommender")
@@ -14,10 +15,10 @@ if not (PROJECT_DIR / "movie_list.pkl").exists():
 
 
 # Load files
-with open(PROJECT_DIR / "movie_list.pkl", "rb") as file:
+with gzip.open(PROJECT_DIR / "movie_list.pkl.gz", "rb") as file:
     movies = pickle.load(file)
 
-with open(PROJECT_DIR / "recommendation_model.pkl", "rb") as file:
+with gzip.open(PROJECT_DIR / "recommendation_model.pkl.gz", "rb") as file:
     model = pickle.load(file)
 
 word_counts = model["word_counts"]
